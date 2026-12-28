@@ -2,8 +2,8 @@
 
 [![npm](https://img.shields.io/npm/v/plotweaver-ai-provider)](https://www.npmjs.com/package/plotweaver-ai-provider)
 [![Node](https://img.shields.io/node/v/plotweaver-ai-provider)](https://www.npmjs.com/package/plotweaver-ai-provider)
-[![CI](https://github.com/sholajegede/plotweaver-ai-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/sholajegede/plotweaver-ai-provider/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/sholajegede/plotweaver-ai-provider/blob/main/LICENSE)
+[![CI](https://github.com/plotweaver-examples/plotweaver-ai-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/plotweaver-examples/plotweaver-ai-provider/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/plotweaver-examples/plotweaver-ai-provider/blob/main/LICENSE)
 
 [Plotweaver](https://www.plotweaver.app) speech and transcription for the [Vercel AI SDK](https://ai-sdk.dev).
 
@@ -15,7 +15,7 @@ An app built on the AI SDK can swap one language model for another by changing a
 
 ## How it fits
 
-![How the provider fits into AI SDK code: audio from your app goes to plotweaver.transcription(), through transcribe or streamTranscription, which calls Plotweaver's transcription endpoints; the transcript goes to any AI SDK language model; the reply goes to plotweaver.speech(), through generateSpeech or streamSpeech, which calls Plotweaver's speech endpoints and returns the audio to your app.](https://raw.githubusercontent.com/sholajegede/plotweaver-ai-provider/main/docs/architecture.png)
+![How the provider fits into AI SDK code: audio from your app goes to plotweaver.transcription(), through transcribe or streamTranscription, which calls Plotweaver's transcription endpoints; the transcript goes to any AI SDK language model; the reply goes to plotweaver.speech(), through generateSpeech or streamSpeech, which calls Plotweaver's speech endpoints and returns the audio to your app.](https://raw.githubusercontent.com/plotweaver-examples/plotweaver-ai-provider/main/docs/architecture.png)
 
 - **`plotweaver.transcription()`** works with `transcribe` for recordings and `streamTranscription` for live audio. Live audio goes to Plotweaver's real-time endpoint in 40 ms frames, and each finished sentence comes back with the language it was in. If the stream drops, the provider reconnects and resends the audio after the last finished sentence.
 - **`plotweaver.speech()`** works with `generateSpeech` for a whole file and `streamSpeech` for text that is still being written, such as a language model's reply. `streamSpeech` sends each sentence to Plotweaver as soon as it is complete, so the first sentence is playing while the model writes the next. In the five Nigerian languages the audio streams as it is generated, with the first audio in about a tenth of a second on STORM Gust.
@@ -109,7 +109,7 @@ The audio comes back as raw PCM, at 24 kHz unless you ask for another rate, as a
 
 Tell the model to write Yoruba with full tone marks and dotted letters, Igbo with its dotted letters and Hausa with its hooked letters (ɓ, ɗ, ƙ). The voice reads exactly what it is given.
 
-[`examples/voice-note-reply.ts`](https://github.com/sholajegede/plotweaver-ai-provider/blob/main/examples/voice-note-reply.ts) answers a voice note in the language it was spoken in. [`examples/smoke-test.ts`](https://github.com/sholajegede/plotweaver-ai-provider/blob/main/examples/smoke-test.ts) checks your key: it speaks Yoruba, transcribes it from the file, then streams the same speech and transcribes it live.
+[`examples/voice-note-reply.ts`](https://github.com/plotweaver-examples/plotweaver-ai-provider/blob/main/examples/voice-note-reply.ts) answers a voice note in the language it was spoken in. [`examples/smoke-test.ts`](https://github.com/plotweaver-examples/plotweaver-ai-provider/blob/main/examples/smoke-test.ts) checks your key: it speaks Yoruba, transcribes it from the file, then streams the same speech and transcribes it live.
 
 ## Options
 
@@ -170,7 +170,7 @@ npm run typecheck
 npm run build
 ```
 
-The tests drive the AI SDK's own functions against a local fake of the Plotweaver API, so they need no key. CI runs the same checks on Node.js 22 and 24. Changes are listed in [CHANGELOG.md](https://github.com/sholajegede/plotweaver-ai-provider/blob/main/CHANGELOG.md).
+The tests drive the AI SDK's own functions against a local fake of the Plotweaver API, so they need no key. CI runs the same checks on Node.js 22 and 24. Changes are listed in [CHANGELOG.md](https://github.com/plotweaver-examples/plotweaver-ai-provider/blob/main/CHANGELOG.md).
 
 ## License
 
