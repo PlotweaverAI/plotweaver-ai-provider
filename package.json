@@ -32,10 +32,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/plotweaver-examples/plotweaver-ai-provider.git"
+    "url": "git+https://github.com/PlotweaverAI/plotweaver-ai-provider.git"
   },
-  "homepage": "https://github.com/plotweaver-examples/plotweaver-ai-provider#readme",
-  "bugs": "https://github.com/plotweaver-examples/plotweaver-ai-provider/issues",
+  "homepage": "https://github.com/PlotweaverAI/plotweaver-ai-provider#readme",
+  "bugs": "https://github.com/PlotweaverAI/plotweaver-ai-provider/issues",
   "keywords": [
     "ai",
     "ai-sdk",
