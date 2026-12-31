@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Plotweaver provider for the Vercel AI SDK: speech and transcription, batch and streaming, in Yoruba, Hausa, Igbo, Nigerian Pidgin, Nigerian English and more African languages",
   "license": "Apache-2.0",
-  "author": "Shola Jegede",
+  "author": "PlotWeaver",
   "type": "module",
   "sideEffects": false,
   "engines": {
